@@ -416,7 +416,7 @@ function exerciseEditor(id, onSave) {
       ${dr.load !== 'bw' ? `<label class="lbl">Schrittweite für Steigerungen</label>${seg('exstep', STEPS.map(v => [String(v), fmt(v, 2) + ' kg']), String(dr.step))}` : ''}
       <div class="list">
         ${dr.load === 'weight' ? rowItem('Langhantel', `<label class="switch"><input type="checkbox" data-a="exbar" ${dr.barbell ? 'checked' : ''}><span></span></label>`, 'Aufwärmen mindestens 20 kg') : ''}
-        ${rowItem('Pro Bein / pro Seite', `<label class="switch"><input type="checkbox" data-a="exleg" ${dr.perLeg ? 'checked' : ''}><span></span></label>`, 'z.B. Ausfallschritte')}
+        ${rowItem('Pro Seite', `<label class="switch"><input type="checkbox" data-a="exleg" ${dr.perLeg ? 'checked' : ''}><span></span></label>`, 'Wdh. je Seite: einarmig, einbeinig, Ausfallschritte')}
       </div>
       <label class="lbl">Muskeln (Tipp: 1 = Hauptmuskel, 0,5 = hilft mit)</label><div class="chips">${MUSCLES.map(mchip).join('')}</div>
       <label class="lbl">Notiz (optional, gilt überall)</label><input class="f" id="mExNote" value="${esc(dr.note || '')}" placeholder="z.B. Sitz Stufe 4">`,
@@ -505,7 +505,7 @@ const uniq = a => [...new Set(a)];
 /** Satz-Beschriftungen: W, W2 … / T (Top Set) / B, B2 (Back-off) / 1, 2 … */
 function setLabels(sets) { let w = 0, n = 0, b = 0; return sets.map(s => s.t === 'w' ? 'W' + (++w > 1 ? w : '') : s.t === 'top' ? 'T' : s.t === 'bo' ? 'B' + (++b > 1 ? b : '') : String(++n)); }
 const badgeCls = t => t === 'w' ? 'w' : t === 'top' ? 'top' : t === 'bo' ? 'bo' : '';
-const unitOf = ex => (isTime(ex) ? 's' : 'Wdh.') + (ex.perLeg ? '/Bein' : '');
+const unitOf = ex => (isTime(ex) ? 's' : 'Wdh.') + (ex.perLeg ? '/Seite' : '');
 function itemSum(it) {
   const ex = exOf(it.exId), w = it.sets.filter(s => s.t === 'w'), n = it.sets.filter(s => s.t !== 'w');
   const top = n.filter(s => s.t === 'top').length, bo = n.filter(s => s.t === 'bo').length;
@@ -635,7 +635,7 @@ function viewSession() {
     if (ex.note) h += `<div class="note tap" data-a="snote" data-id="${idx}">📌 ${esc(ex.note)}</div>`;
     if (it.note) h += `<div class="note tap" data-a="snote" data-id="${idx}">📝 ${esc(it.note)}</div>`;
     else { const l = lastNote(it.exId); if (l) h += `<div class="note mut">📝 ${fdate(l.w.start, false)}: ${esc(l.note)}</div>`; }
-    h += `<div class="sets" style="grid-template-columns:${cols}"><span>Satz</span>${kg ? `<span>${kgHead(ex)}</span>` : ''}<span>${valUnit(ex)}${ex.perLeg ? '/Bein' : ''}</span>${rir ? '<span class="tap blue" data-a="ririnfo">RIR ⓘ</span>' : ''}<span></span>`;
+    h += `<div class="sets" style="grid-template-columns:${cols}"><span>Satz</span>${kg ? `<span>${kgHead(ex)}</span>` : ''}<span>${valUnit(ex)}${ex.perLeg ? '/Seite' : ''}</span>${rir ? '<span class="tap blue" data-a="ririnfo">RIR ⓘ</span>' : ''}<span></span>`;
     it.sets.forEach((s, si) => {
       const c = `${badgeCls(s.t)} ${s.done ? 'done' : ''}`;
       h += `<button class="badge ${c}" data-a="stype" data-id="${idx}" data-s="${si}">${labs[si]}</button>`;
@@ -1038,7 +1038,7 @@ const A = {
   tsw: el => {
     const st = itemEditor.it.sets[+el.dataset.s]; st.t = nextT(st.t);
     if (st.t === 'w' && st.rest === S.settings.rest) st.rest = S.settings.warmRest; else if (st.t === 'top' && st.rest === S.settings.warmRest) st.rest = S.settings.rest;
-    if (st.t === 'bo') { if (st.pct != null) { st.factor = st.pct / 100; } if (st.factor == null && st.kg == null) st.factor = 0.875; delete st.pct; }
+    if (st.t === 'bo') { if (st.pct != null) { st.factor = st.pct / 100; } if (st.factor == null && st.kg == null) st.factor = 0.8; delete st.pct; }
     else if (st.t !== 'w') { delete st.factor; delete st.pct; }
     else delete st.factor;
     saveNow(); itemEditor(itemEditor.it.id);
@@ -1080,7 +1080,7 @@ const A = {
     }
     saveNow(); render();
   },
-  stype: el => { const s = sIt(el).sets[+el.dataset.s]; s.t = nextT(s.t); if (s.t === 'bo' && s.factor == null) s.factor = 0.875; saveNow(); render(); },
+  stype: el => { const s = sIt(el).sets[+el.dataset.s]; s.t = nextT(s.t); if (s.t === 'bo' && s.factor == null) s.factor = 0.8; saveNow(); render(); },
   salt: el => {
     const idx = +el.dataset.id, it = S.active.items[idx];
     modal(`<h3>Übung tauschen</h3><p class="info">Jede Übung hat ihre eigene Historie und eigene Gewichtsvorschläge.</p><div class="list">${[it.exId, ...it.alts].map((id, k) => `<div class="li tap" data-a="saltpick" data-i="${idx}" data-id="${id}"><div class="li-m"><b>${esc(exName(id))}</b><small>${k === 0 ? 'aktuell' : prevText(id)}</small></div>${k ? `<span class="chev">${IC.chev}</span>` : ''}</div>`).join('')}</div>`, [{ l: 'Schließen' }]);
@@ -1264,7 +1264,8 @@ load();
 // Trainingsplan einmalig übernehmen (nur beim ersten Start dieser Version, nie bei einem Import)
 (() => {
   let done = false; try { done = localStorage.getItem('seed') === GL_PROGRAM.SEED_ID; } catch (e) {}
-  if (!done && GL_PROGRAM.applyProgram(S, uid, Date.now())) { saveNow(); setTimeout(() => toast('Dein Trainingsplan ist eingerichtet 💪'), 600); }
+  const first = !S.settings.seed;
+  if (!done && GL_PROGRAM.syncProgram(S, uid, Date.now())) { saveNow(); setTimeout(() => toast(first ? 'Dein Trainingsplan ist eingerichtet 💪' : 'Trainingsplan aktualisiert: Homegym, 8-12 Wdh. 💪'), 600); }
   try { localStorage.setItem('seed', GL_PROGRAM.SEED_ID); } catch (e) {}
 })();
 deloadAutoOff();

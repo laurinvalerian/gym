@@ -1,5 +1,5 @@
 {
- "web": 11,
+ "web": 12,
  "minNative": 3,
  "files": [
   {
@@ -8,7 +8,7 @@
   },
   {
    "name": "app.js",
-   "sha256": "a5afdf2f1eb0b4782b29a778ede73e7fb9009d1617c4b096e817f352d2a854d4"
+   "sha256": "57b7f198216359c483e3b96dd19bc5044135622601d46349cf9b490fb7f4184f"
   },
   {
    "name": "index.html",
@@ -16,20 +16,20 @@
   },
   {
    "name": "logic.js",
-   "sha256": "ac8cd634e1f75cfe02a38623b4d5e12f2651d0d7c6caa228d94532b6aa30d2a2"
+   "sha256": "f618829a2ddfa8014e0fbd22c8b68edc32c12bd23088fd238f8ca3440ad16d39"
   },
   {
    "name": "program.js",
-   "sha256": "ae3a03e1aaae5cba9111a8e37553802812147b4c19019235f6215f6084369c52"
+   "sha256": "2888fe2736cf9666eb787d84da452b184b6b644c996119fa67dd26ee20d42922"
   },
   {
    "name": "version.json",
-   "sha256": "86b1c8b37bff7667ed4a170d3a2abbec3a335991ddf7245dabb128f50816322c"
+   "sha256": "382a01a6c38e4e4c99978f0e531dad5b5163b90418303a14e1e7d3a108ba99bc"
   }
  ],
  "apk": "GymLog.apk",
  "apkVersion": 7,
  "apkVersionName": "1.6",
- "apkSha256": "8961a244463f0a2da5a70d3e7c7d3ab7ab36e0ae95ed754d31befec530f41297",
- "notes": "Sicherung in privatem GitHub-Repo"
+ "apkSha256": "cff08168524ff26a2f433d8465b8f269dc30f0dfff5fb4fbad8d94206e23e49c",
+ "notes": "Homegym-Plan, 8-12 Wdh., Back-off 80 %"
 }

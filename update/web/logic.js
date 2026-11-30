@@ -95,7 +95,7 @@
       } else if (t.t === 'bo') {
         const lastBo = hist.length ? typed(hist[0], 'bo') : [];
         const b = lastBo[bi] || lastBo[lastBo.length - 1];
-        const factor = t.factor || 0.875;
+        const factor = t.factor || 0.8;
         let kg = backoffKg(topKg, factor);
         if (kg === '' && b) kg = num(b.kg);
         out.push({ t: 'bo', kg: kgOn && isFinite(kg) ? kg : '', reps: b ? num(b.reps) : lo, goal: t.goal, rest: t.rest, factor });
