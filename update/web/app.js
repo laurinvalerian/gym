@@ -127,16 +127,24 @@ function setTxt(ex, s) {
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.add('hidden'), 2400); }
 function vib(ms = 300) { if (!S.settings.vibrate) return; try { if (NATIVE) Android.vibrate(ms); else navigator.vibrate && navigator.vibrate([ms, 150, ms]); } catch (e) {} }
 let actx;
+/** Glockenton: Grundton mit typischen Glocken-Obertönen, die unterschiedlich schnell ausklingen */
+function bell(at, f, vol) {
+  const out = actx.createGain(); out.gain.value = vol; out.connect(actx.destination);
+  [[1, 1, 1.6], [2.0, .5, 1.1], [2.76, .35, .8], [5.4, .18, .45], [8.93, .08, .25]].forEach(([mult, amp, dur]) => {
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'sine'; o.frequency.value = f * mult; o.connect(g); g.connect(out);
+    g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(amp, at + .005); g.gain.exponentialRampToValueAtTime(.0001, at + dur);
+    o.start(at); o.stop(at + dur + .05);
+  });
+}
 function beep() {
   if (!S.settings.sound) return;
   try {
     actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-    [0, .25, .5].forEach((t, i) => {
-      const o = actx.createOscillator(), g = actx.createGain();
-      o.frequency.value = i === 2 ? 1320 : 880; o.connect(g); g.connect(actx.destination);
-      const st = actx.currentTime + t; g.gain.setValueAtTime(.0001, st); g.gain.exponentialRampToValueAtTime(.4, st + .02); g.gain.exponentialRampToValueAtTime(.0001, st + .2);
-      o.start(st); o.stop(st + .22);
-    });
+    if (actx.state === 'suspended') actx.resume();
+    const t = actx.currentTime + .02;
+    bell(t, 1046.5, .35);        // ding
+    bell(t + .38, 1318.5, .3);   // dong (eine Terz höher)
   } catch (e) {}
 }
 document.addEventListener('pointerdown', () => { try { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); } catch (e) {} }, { passive: true });
@@ -853,7 +861,7 @@ function viewSettings() {
     ${rowItem('Standardpause', stepper('tst', 'rest', mmss(s.rest)), 'Für neue Übungen im Plan')}
     ${rowItem('Pause nach Aufwärmen', stepper('tst', 'warmRest', s.warmRest ? mmss(s.warmRest) : 'Aus'))}
     ${rowItem('Vibration', toggle('sset', 'vibrate', s.vibrate))}
-    ${rowItem('Ton', toggle('sset', 'sound', s.sound))}
+    ${rowItem('Ton', `<button class="btn sm" data-a="belltest" style="margin-right:10px">▶ Anhören</button>${toggle('sset', 'sound', s.sound)}`, 'Glocke, wenn die Pause vorbei ist')}
     ${rowItem('Bildschirm anlassen', toggle('sset', 'keepAwake', s.keepAwake), 'Während des Trainings')}</div>
   <div class="sec">Training</div><div class="card list">
     ${rowItem('RIR erfassen', toggle('sset', 'rir', s.rir), 'Wiederholungen im Tank pro Satz')}
@@ -1139,6 +1147,7 @@ const A = {
   sexadd: () => exercisePicker(e => { S.active.items.push(buildItem(newItem(e.id), S.active.deload)); saveNow(); render(); setTimeout(() => { const v = $('#view'); v.scrollTop = v.scrollHeight; }, 30); }),
   finish: () => finishWorkout(),
   discard: () => modal('<h3>Training verwerfen?</h3><p class="info">Alle Eingaben dieses Trainings gehen verloren.</p>', [{ l: 'Abbrechen' }, { l: 'Verwerfen', c: 'danger', f: () => { S.active = null; stopTimer(); keepAwake(false); saveNow(); stack = []; tab = 'training'; render(true); } }]),
+  belltest: () => { const on = S.settings.sound; S.settings.sound = true; beep(); S.settings.sound = on; },
   tskip: () => stopTimer(),
   tadj: el => adjTimer(+el.dataset.id),
   // Verlauf

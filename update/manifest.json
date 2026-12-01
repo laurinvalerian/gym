@@ -1,5 +1,5 @@
 {
- "web": 15,
+ "web": 16,
  "minNative": 3,
  "files": [
   {
@@ -8,7 +8,7 @@
   },
   {
    "name": "app.js",
-   "sha256": "7855c134701ac14a1e370ebfbf2e8f69ce618ec272abebd97b40236c31f57fa8"
+   "sha256": "928539337ecdbf2934846393b08ba5374e6d7cea2df9a5833b3572fd38b1f1a9"
   },
   {
    "name": "index.html",
@@ -24,12 +24,12 @@
   },
   {
    "name": "version.json",
-   "sha256": "9c8456210b7e55d49b439c2e699c120598459ed9c0de705db9dc5f6bb428c065"
+   "sha256": "2fe7d3b98526d41d44e720cf78f04879f175732f2eea62a5491e6820d0cace59"
   }
  ],
  "apk": "GymLog.apk",
  "apkVersion": 8,
  "apkVersionName": "1.7",
- "apkSha256": "6f5f5fee81ddd2f33f1c07fa7db036858f46274589b734913e1cf2802d9c9f76",
- "notes": "Gym-Plan fest eingebaut"
+ "apkSha256": "588ec1c66ad9c85d1729230a8cef83c78e412b8ddf097d0c554543fee7009965",
+ "notes": "Glockenton am Ende der Pause"
 }
