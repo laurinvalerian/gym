@@ -1265,7 +1265,7 @@ load();
 (() => {
   let done = false; try { done = localStorage.getItem('seed') === GL_PROGRAM.SEED_ID; } catch (e) {}
   const first = !S.settings.seed;
-  if (!done && GL_PROGRAM.syncProgram(S, uid, Date.now())) { saveNow(); setTimeout(() => toast(first ? 'Dein Trainingsplan ist eingerichtet 💪' : 'Trainingsplan aktualisiert: Homegym, 8-12 Wdh. 💪'), 600); }
+  if (!done && GL_PROGRAM.syncProgram(S, uid, Date.now())) { saveNow(); setTimeout(() => toast(first ? 'Dein Trainingsplan ist eingerichtet 💪' : 'Trainingsplan aktualisiert: Gym, 8-12 Wdh. 💪'), 600); }
   try { localStorage.setItem('seed', GL_PROGRAM.SEED_ID); } catch (e) {}
 })();
 deloadAutoOff();

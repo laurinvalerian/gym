@@ -1,5 +1,5 @@
 {
- "web": 12,
+ "web": 13,
  "minNative": 3,
  "files": [
   {
@@ -8,7 +8,7 @@
   },
   {
    "name": "app.js",
-   "sha256": "57b7f198216359c483e3b96dd19bc5044135622601d46349cf9b490fb7f4184f"
+   "sha256": "31f19eb9cc5c2f6b84b05c34f68b8d3382d815ccb00c53b0e7dc4c35c09dbaf3"
   },
   {
    "name": "index.html",
@@ -20,16 +20,16 @@
   },
   {
    "name": "program.js",
-   "sha256": "2888fe2736cf9666eb787d84da452b184b6b644c996119fa67dd26ee20d42922"
+   "sha256": "05ab87ce58c300d6940e7d9731ba2c39c513d32d5d5a66f3d0ff8746c5641377"
   },
   {
    "name": "version.json",
-   "sha256": "382a01a6c38e4e4c99978f0e531dad5b5163b90418303a14e1e7d3a108ba99bc"
+   "sha256": "6944980d88c16c98f9a9ffa009ffe7a685501751b1c9a31afab88806aad4d16e"
   }
  ],
  "apk": "GymLog.apk",
  "apkVersion": 7,
  "apkVersionName": "1.6",
- "apkSha256": "cff08168524ff26a2f433d8465b8f269dc30f0dfff5fb4fbad8d94206e23e49c",
- "notes": "Homegym-Plan, 8-12 Wdh., Back-off 80 %"
+ "apkSha256": "790cf9d86ab8e7a3b4a972afd9a2f9bc8c4e7fb2b4a5edddcf113f6e676d3f32",
+ "notes": "Plan zurück auf Gym, 8-12 Wdh., Back-off 80 %"
 }

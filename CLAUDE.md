@@ -3,7 +3,7 @@
 Android App (WebView Hülle + Offline Oberfläche). Oberfläche: `app/src/main/assets` (index.html, app.css, app.js). Java: `app/src/main/java/de/gymlog/app`.
 
 * `assets/logic.js`: Trainingslogik ohne Oberfläche (Progression, Aufwärmen in %, Back-off, Wochen/Wiedereinstieg/Deload, Sätze pro Muskel). Neue Logik hierhin, mit Unit Tests.
-* `assets/program.js`: der PPL-Plan als Vorlage. `syncProgram` gleicht einmalig pro `SEED_ID` ab: Übungen per Name finden (ID = Historie bleibt), `RENAMES` übernehmen Historie, `RETIRED` werden entfernt bzw. archiviert. Bei Planänderungen neue `SEED_ID` vergeben. `tests/fixtures/program-v1.js` = alter Plan für Umstellungstests.
+* `assets/program.js`: der PPL-Plan als Vorlage. `syncProgram` gleicht einmalig pro `SEED_ID` ab: Übungen per Name finden (ID = Historie bleibt), `RENAMES` übernehmen Historie, `RETIRED` werden entfernt bzw. archiviert. Bei Planänderungen neue `SEED_ID` vergeben. `tests/fixtures/program-v1.js` (erster Gym-Plan) und `program-v2.js` (Homegym) = frühere Pläne für Umstellungstests.
 * Tests: `node --test tests/*.test.js`
 
 ## Nach jeder Änderung veröffentlichen
