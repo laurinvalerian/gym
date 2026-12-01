@@ -1,5 +1,5 @@
 {
- "web": 13,
+ "web": 14,
  "minNative": 3,
  "files": [
   {
@@ -8,7 +8,7 @@
   },
   {
    "name": "app.js",
-   "sha256": "31f19eb9cc5c2f6b84b05c34f68b8d3382d815ccb00c53b0e7dc4c35c09dbaf3"
+   "sha256": "9a89f3d612e145505fc758e485937b7a48c3d07419a9c76711bff26f1e93321f"
   },
   {
    "name": "index.html",
@@ -24,12 +24,12 @@
   },
   {
    "name": "version.json",
-   "sha256": "6944980d88c16c98f9a9ffa009ffe7a685501751b1c9a31afab88806aad4d16e"
+   "sha256": "ff247741677a4865c05a1b6dd3f2d1d87030842710d62f376f65a17d5279596e"
   }
  ],
  "apk": "GymLog.apk",
  "apkVersion": 7,
  "apkVersionName": "1.6",
- "apkSha256": "790cf9d86ab8e7a3b4a972afd9a2f9bc8c4e7fb2b4a5edddcf113f6e676d3f32",
- "notes": "Plan zurück auf Gym, 8-12 Wdh., Back-off 80 %"
+ "apkSha256": "11d0b6e1c919167219318018ad1143feac309fdaac773a392b1b5f06946abae9",
+ "notes": "Updates werden zuverlässig aktiviert"
 }

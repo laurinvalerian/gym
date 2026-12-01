@@ -723,7 +723,14 @@ setInterval(() => {
   renderTimer();
   const e = $('#elapsed') || $('#elapsed2'); if (e) e.textContent = mmss((Date.now() - S.active.start) / 1000);
 }, 250);
-window.onAppResume = () => { if (!S) return; if (deloadAutoOff() && (!topView() || topView().v !== 'session')) render(); renderTimer(); };
+window.onAppResume = () => {
+  if (!S) return;
+  if (deloadAutoOff() && (!topView() || topView().v !== 'session')) render();
+  renderTimer();
+  // Liegt schon eine neuere Version bereit (z.B. während eines Trainings geladen), jetzt aktivieren
+  if (verInfo().web > LOADED_WEB) window.onUpdateReady();
+};
+setInterval(() => { if (S && verInfo().web > LOADED_WEB) { pendingReload = true; maybeReload(); } }, 30000);
 
 // ================= Verlauf =================
 function viewHistory() {
@@ -854,7 +861,7 @@ function viewSettings() {
     <div class="li tap" data-a="deloadinfo"><div class="li-m"><b>Deload</b><small>Plan, Prozente und Erinnerung</small></div><span class="chev">${IC.chev}</span></div></div>`;
   h += `
   <div class="sec">App</div><div class="card list">
-    ${rowItem('Version', `<span class="mut">${esc(vi.name)}${vi.web ? ' · Stand ' + vi.web : ''}</span>`, 'Offline nutzbar, aktualisiert sich online selbst')}
+    ${rowItem('Version', `<span class="mut">${esc(vi.name)}${LOADED_WEB ? ' · Stand ' + LOADED_WEB : ''}</span>`, 'Offline nutzbar, aktualisiert sich online selbst')}
     ${NATIVE ? `<div class="li tap" data-a="chkupd"><div class="li-m"><b>Nach Updates suchen</b></div><span class="chev">${IC.chev}</span></div>` : ''}</div>`;
   return ['Mehr', h];
 }
@@ -941,8 +948,9 @@ window.onImport = text => {
 
 // ================= Updates =================
 let apkUpd = null, pendingReload = false;
+let LOADED_WEB = 0; // Stand der gerade laufenden Oberfläche
 function verInfo() { try { if (NATIVE && Android.versionInfo) { const [n, w] = Android.versionInfo().split('|'); return { name: n, web: +w }; } } catch (e) {} return { name: 'Web', web: 0 }; }
-function safeToReload() { return !S.active && $('#modal').classList.contains('hidden') && !(document.activeElement && document.activeElement.matches('input,textarea,select')); }
+function safeToReload() { return $('#modal').classList.contains('hidden') && !kpT && !(S.active && S.active.timer && S.active.timer.end > Date.now()) && !(document.activeElement && document.activeElement.matches('input,textarea,select')); }
 function doReload() { saveNow(); try { Android.reloadApp(); } catch (e) { location.reload(); } }
 window.onUpdateReady = () => { if (safeToReload()) doReload(); else pendingReload = true; };
 window.onApkUpdate = (name, notes) => { apkUpd = { name, notes }; if (!topView() || topView().v !== 'session') render(); };
@@ -1260,6 +1268,7 @@ kpEl().addEventListener('mousedown', e => e.preventDefault());
 kpEl().addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) kpKey(b.dataset.k); });
 
 // ================= Start =================
+LOADED_WEB = verInfo().web;
 load();
 // Trainingsplan einmalig übernehmen (nur beim ersten Start dieser Version, nie bei einem Import)
 (() => {
