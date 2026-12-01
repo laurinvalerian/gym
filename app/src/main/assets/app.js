@@ -861,7 +861,7 @@ function viewSettings() {
     <div class="li tap" data-a="deloadinfo"><div class="li-m"><b>Deload</b><small>Plan, Prozente und Erinnerung</small></div><span class="chev">${IC.chev}</span></div></div>`;
   h += `
   <div class="sec">App</div><div class="card list">
-    ${rowItem('Version', `<span class="mut">${esc(vi.name)}${LOADED_WEB ? ' · Stand ' + LOADED_WEB : ''}</span>`, 'Offline nutzbar, aktualisiert sich online selbst')}
+    ${rowItem('Version', `<span class="mut">${esc(vi.name)}${LOADED_WEB ? ' · Stand ' + LOADED_WEB : ''}${vi.web > LOADED_WEB ? ' · <span class="warn">Stand ' + vi.web + ' bereit, App neu starten</span>' : ''}</span>`, 'Offline nutzbar, aktualisiert sich online selbst')}
     ${NATIVE ? `<div class="li tap" data-a="chkupd"><div class="li-m"><b>Nach Updates suchen</b></div><span class="chev">${IC.chev}</span></div>` : ''}</div>`;
   return ['Mehr', h];
 }

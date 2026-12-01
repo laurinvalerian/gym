@@ -1,5 +1,5 @@
 {
- "web": 14,
+ "web": 15,
  "minNative": 3,
  "files": [
   {
@@ -8,7 +8,7 @@
   },
   {
    "name": "app.js",
-   "sha256": "9a89f3d612e145505fc758e485937b7a48c3d07419a9c76711bff26f1e93321f"
+   "sha256": "7855c134701ac14a1e370ebfbf2e8f69ce618ec272abebd97b40236c31f57fa8"
   },
   {
    "name": "index.html",
@@ -24,12 +24,12 @@
   },
   {
    "name": "version.json",
-   "sha256": "ff247741677a4865c05a1b6dd3f2d1d87030842710d62f376f65a17d5279596e"
+   "sha256": "9c8456210b7e55d49b439c2e699c120598459ed9c0de705db9dc5f6bb428c065"
   }
  ],
  "apk": "GymLog.apk",
- "apkVersion": 7,
- "apkVersionName": "1.6",
- "apkSha256": "11d0b6e1c919167219318018ad1143feac309fdaac773a392b1b5f06946abae9",
- "notes": "Updates werden zuverlässig aktiviert"
+ "apkVersion": 8,
+ "apkVersionName": "1.7",
+ "apkSha256": "6f5f5fee81ddd2f33f1c07fa7db036858f46274589b734913e1cf2802d9c9f76",
+ "notes": "Gym-Plan fest eingebaut"
 }
